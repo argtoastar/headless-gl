@@ -411,6 +411,10 @@ void WebGLRenderingContext::dispose() {
     }
   }
 
+  // Ensure any deletion commands that may be buffered complete
+  glFlush();
+  glFinish();
+
   // Deactivate context
   eglMakeCurrent(DISPLAY, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
   ACTIVE = NULL;
